@@ -103,6 +103,12 @@ node tools/apply.mjs patch
 node tools/apply.mjs restore
 ```
 
+## Development
+
+Maintainer guide — architecture, patch engine internals, local testing, release/mirror workflow, known pitfalls and a
+chronological development log — is in [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)
+([中文](./docs/DEVELOPMENT.zh.md)). Release history: [CHANGELOG.md](./CHANGELOG.md).
+
 ## License
 
 [MIT](./LICENSE)
