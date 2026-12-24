@@ -46,8 +46,8 @@ The icon palette always follows the system light/dark state and is not user-conf
 The page is a single-field form rendered on the bundle's own page in **Plugins**: open
 **插件 (Plugins)**, find **托盘菜单增强 (Tray menu enhancement)**, and the configuration
 block sits between the description and the row list. The value is mirrored to
-`resources/tray-enhance/menu.json`, which the shell re-reads on every right click, so a
-change shows up the next time the menu opens.
+`resources/tray-enhance/menu.json`; the tray watches that file and rebinds the native
+context menu automatically, so a change shows up without a restart.
 
 ## Why a bundle has to touch the shell
 
@@ -68,6 +68,22 @@ request in `resources/tray-enhance/theme-request.json`; this bundle's Host half 
 and applies it through the settings Service, the same path the in-app appearance control
 uses. The request left by a previous run is ignored, so a restart never re-applies an old
 choice.
+
+## Compatibility
+
+The package declares **no** `engines.dsh` and **no** `@deepseek-ai/dsh-*` peer dependency,
+so DSH never rejects it on a version basis. Its runtime uses only long-standing Electron
+APIs (`Tray.setContextMenu`, `Menu.buildFromTemplate`, `nativeImage`, `nativeTheme`), and the
+shell patch is applied only when the installed `lib/main.js` matches the expected tray region.
+
+| DSH version | Status |
+| --- | --- |
+| `0.2.2-rc.3` – `0.2.2-rc.5`, `0.3.0-rc.5` | Verified — patch applies, native menu works |
+| Other Windows desktop versions | Safe degradation: if the shell's tray region changes and no longer matches, the bundle logs a warning and leaves `app.asar` untouched (DSH's stock tray stays functional) |
+
+Because the menu is bound natively with `tray.setContextMenu`, it works on Electron 44
+(DSH `0.3.0-rc.5`), where the older `right-click` + `popUpContextMenu` approach no longer
+reliably showed the menu.
 
 ## Requirements and limits
 

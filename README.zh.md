@@ -41,7 +41,7 @@ dsh plugin add dsh-tray-enhance
 | --- | --- | --- |
 | `language`（菜单语言） | `auto`、`zh`、`en` | 菜单文字语言。`auto` 跟随应用语言；非中文一律回退英文。 |
 
-打开 **插件（Plugins）** 页，找到 **托盘菜单增强**，配置区块位于描述与行列表之间。该值会同步到 `resources/tray-enhance/menu.json`，托盘每次右键时重新读取，所以下次打开菜单即可生效。
+打开 **插件（Plugins）** 页，找到 **托盘菜单增强**，配置区块位于描述与行列表之间。该值会同步到 `resources/tray-enhance/menu.json`，托盘会监听该文件并自动重新绑定原生右键菜单，无需重启即可生效。
 
 ## 为什么这个插件要改写外壳
 
@@ -52,6 +52,17 @@ dsh plugin add dsh-tray-enhance
 ## 主题子菜单如何作用到应用
 
 主题是 Host 设置（`ui-theme`），外壳进程无法直接写入。点击子菜单会切换 `nativeTheme`（让窗口立即生效），并把请求写入 `resources/tray-enhance/theme-request.json`；本插件的 Host 半身读取后通过 settings 服务落库——与应用内切换外观走同一条路径。上一次运行的旧请求会被忽略，重启不会重复套用旧选择。
+
+## 版本兼容性
+
+本包**不声明** `engines.dsh`，也**不声明** `@deepseek-ai/dsh-*` peerDependency，因此 DSH 不会因版本检查拒绝加载。运行时只使用长期稳定的 Electron API（`Tray.setContextMenu`、`Menu.buildFromTemplate`、`nativeImage`、`nativeTheme`），且仅当已安装 `lib/main.js` 的托盘区域匹配预期时才改写外壳。
+
+| DSH 版本 | 状态 |
+| --- | --- |
+| `0.2.2-rc.3` – `0.2.2-rc.5`、`0.3.0-rc.5` | 已验证：补丁成功应用，原生右键菜单正常显示 |
+| 其他 Windows 桌面版 | 安全降级：若未来外壳托盘区域结构改变导致无法匹配，插件会记录警告并跳过修补，不修改 `app.asar`，DSH 原生托盘仍可用 |
+
+菜单通过 `tray.setContextMenu` 原生绑定，因此在 Electron 44（DSH `0.3.0-rc.5`）下也正常；旧版依赖 `right-click` + `popUpContextMenu` 的做法在新版 Electron 上已无法稳定弹出菜单。
 
 ## 要求与限制
 
