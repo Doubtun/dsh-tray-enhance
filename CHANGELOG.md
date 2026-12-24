@@ -5,6 +5,7 @@
 - Fix the tray menu not appearing on DSH 0.3.0-rc.5 (Electron 44 / Windows): bind the native context menu with `tray.setContextMenu(menu)` instead of relying on `right-click` + `popUpContextMenu`, and rebuild it when settings or theme state change.
 - Relax the shell patch anchors so the patch survives DSH's tray region changes between releases, producing byte-identical output on 0.2.2-rc.3 and 0.3.0-rc.5.
 - Document tested DSH versions and safe degradation on newer shells in both READMEs.
+- Add maintainer guide and development log in `docs/DEVELOPMENT.md` / `docs/DEVELOPMENT.zh.md`.
 
 ## 1.0.1
 
