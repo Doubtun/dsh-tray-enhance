@@ -109,8 +109,10 @@ node tools/apply.mjs restore
 ## Development
 
 Maintainer guide — architecture, patch engine internals, local testing, release/mirror workflow, known pitfalls and a
-chronological development log — is in [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)
-([中文](./docs/DEVELOPMENT.zh.md)). Release history: [CHANGELOG.md](./CHANGELOG.md).
+chronological development log — is in
+[docs/DEVELOPMENT.md](https://github.com/Doubtun/dsh-tray-enhance/blob/main/docs/DEVELOPMENT.md)
+([中文](https://github.com/Doubtun/dsh-tray-enhance/blob/main/docs/DEVELOPMENT.zh.md)). Release history:
+[CHANGELOG.md](https://github.com/Doubtun/dsh-tray-enhance/blob/main/CHANGELOG.md).
 
 ## License
 

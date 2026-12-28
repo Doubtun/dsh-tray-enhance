@@ -85,8 +85,9 @@ node tools/apply.mjs restore
 ## 开发文档
 
 维护者手册 —— 架构、补丁引擎细节、本地测试、发布/镜像同步流程、已知坑与完整开发日志 —— 见
-[docs/DEVELOPMENT.zh.md](./docs/DEVELOPMENT.zh.md)（[English](./docs/DEVELOPMENT.md)）。版本历史见
-[CHANGELOG.md](./CHANGELOG.md)。
+[docs/DEVELOPMENT.zh.md](https://github.com/Doubtun/dsh-tray-enhance/blob/main/docs/DEVELOPMENT.zh.md)
+（[English](https://github.com/Doubtun/dsh-tray-enhance/blob/main/docs/DEVELOPMENT.md)）。版本历史见
+[CHANGELOG.md](https://github.com/Doubtun/dsh-tray-enhance/blob/main/CHANGELOG.md)。
 
 ## 许可
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+- Documentation privacy: removed machine-specific paths and usernames from `docs/DEVELOPMENT.md` / `docs/DEVELOPMENT.zh.md` (environment variables and placeholders are used instead).
+- Development docs are no longer included in the npm tarball; npm ships only the plugin detail assets (`docs/DETAIL*.md`, `docs/preview.svg`). README development links now point to GitHub.
+- Added `.npmrc*` / `*.tgz` to `.gitignore`.
+
 ## 1.0.3
 
 - Adapt to DSH `0.4.0-rc.1`: the shell moved `DesktopTray` under a `Desktop system tray` comment and into a `createDesktopTray` closure with a platform-specific `iconPath`. The patch engine now anchors on `var DesktopTray = class {` and matches the call-site closing brace with a tabs-tolerant pattern, so both the old (0.2.2–0.3.0) and new (0.4.0) shells patch cleanly.

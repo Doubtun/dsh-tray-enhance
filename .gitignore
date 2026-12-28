@@ -1,4 +1,7 @@
 node_modules/
 *.log
+*.tgz
+.npmrc
+.npmrc.tmp
 .DS_Store
 Thumbs.db
