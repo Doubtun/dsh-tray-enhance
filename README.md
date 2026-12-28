@@ -79,11 +79,14 @@ shell patch is applied only when the installed `lib/main.js` matches the expecte
 | DSH version | Status |
 | --- | --- |
 | `0.2.2-rc.3` – `0.2.2-rc.5`, `0.3.0-rc.5` | Verified — patch applies, native menu works |
+| `0.4.0-rc.1` | Verified — adapted to the new `createDesktopTray` shell layout (1.0.3) |
 | Other Windows desktop versions | Safe degradation: if the shell's tray region changes and no longer matches, the bundle logs a warning and leaves `app.asar` untouched (DSH's stock tray stays functional) |
 
 Because the menu is bound natively with `tray.setContextMenu`, it works on Electron 44
-(DSH `0.3.0-rc.5`), where the older `right-click` + `popUpContextMenu` approach no longer
-reliably showed the menu.
+(DSH `0.3.0-rc.5` and `0.4.0-rc.1`), where the older `right-click` + `popUpContextMenu`
+approach no longer reliably showed the menu. The shell patch anchors on the `DesktopTray`
+class declaration and a tabs-tolerant closing-brace pattern, so the old bare call site and
+the 0.4 `createDesktopTray` closure are both recognized.
 
 ## Requirements and limits
 

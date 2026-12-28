@@ -60,9 +60,10 @@ dsh plugin add dsh-tray-enhance
 | DSH 版本 | 状态 |
 | --- | --- |
 | `0.2.2-rc.3` – `0.2.2-rc.5`、`0.3.0-rc.5` | 已验证：补丁成功应用，原生右键菜单正常显示 |
+| `0.4.0-rc.1` | 已验证：已适配新版 `createDesktopTray` 外壳布局（1.0.3） |
 | 其他 Windows 桌面版 | 安全降级：若未来外壳托盘区域结构改变导致无法匹配，插件会记录警告并跳过修补，不修改 `app.asar`，DSH 原生托盘仍可用 |
 
-菜单通过 `tray.setContextMenu` 原生绑定，因此在 Electron 44（DSH `0.3.0-rc.5`）下也正常；旧版依赖 `right-click` + `popUpContextMenu` 的做法在新版 Electron 上已无法稳定弹出菜单。
+菜单通过 `tray.setContextMenu` 原生绑定，因此在 Electron 44（DSH `0.3.0-rc.5` 与 `0.4.0-rc.1`）下也正常；旧版依赖 `right-click` + `popUpContextMenu` 的做法在新版 Electron 上已无法稳定弹出菜单。外壳补丁以 `DesktopTray` 类声明的起点为锚点，并用容忍缩进空白的模式匹配调用点结束括号，因此旧的直接调用点和 0.4 的 `createDesktopTray` 闭包都能识别。
 
 ## 要求与限制
 

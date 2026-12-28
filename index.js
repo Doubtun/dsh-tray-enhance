@@ -83,6 +83,9 @@ function describe(report) {
     case 'stale-without-backup':
       console.warn(`${LABEL}: ${archive} carries an older patch and no saved original; nothing changed.`)
       break
+    case 'stale-backup-mismatch':
+      console.warn(`${LABEL}: ${archive} carries an older patch whose backup belongs to another build; nothing changed.`)
+      break
     case 'missing-archive':
       console.info(`${LABEL}: no desktop shell found; the tray menu only exists in the desktop app.`)
       break

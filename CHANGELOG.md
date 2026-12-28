@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3
+
+- Adapt to DSH `0.4.0-rc.1`: the shell moved `DesktopTray` under a `Desktop system tray` comment and into a `createDesktopTray` closure with a platform-specific `iconPath`. The patch engine now anchors on `var DesktopTray = class {` and matches the call-site closing brace with a tabs-tolerant pattern, so both the old (0.2.2–0.3.0) and new (0.4.0) shells patch cleanly.
+- Patch marker is now `// tray-enhance v4`; shells carrying an older v3 patch are classified `stale` and re-patched. A restoration from a backup that does not match the current shell size/kind is refused (`stale-backup-mismatch`) instead of writing foreign bytes.
+- Document tested DSH `0.4.0-rc.1` (Electron 44.11.5) compatibility.
+
 ## 1.0.2
 
 - Fix the tray menu not appearing on DSH 0.3.0-rc.5 (Electron 44 / Windows): bind the native context menu with `tray.setContextMenu(menu)` instead of relying on `right-click` + `popUpContextMenu`, and rebuild it when settings or theme state change.
